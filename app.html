@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"/>
+<title>Good Morning</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Outfit",sans-serif;background:#FFFDF7;color:#3D2C0E;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem}
+.sun{width:60px;height:60px;border-radius:50%;background:conic-gradient(from 90deg,#FFD054,#FF9520,#FFD054);animation:spin 20s linear infinite;margin:1rem auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:34px;font-weight:700;margin:.4rem 0}
+.nm{font-size:22px;color:#E8A020;font-style:italic;min-height:28px}
+.mg{font-size:14px;color:#8C6E3F;font-style:italic;margin:.5rem 0;text-align:center;max-width:400px}
+.card{background:#fff;border:1px solid rgba(232,160,32,.2);border-radius:12px;padding:1.25rem;margin-top:1rem;width:100%;max-width:480px;box-shadow:0 2px 12px rgba(232,160,32,.06)}
+.lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8C6E3F;margin-bottom:.6rem;font-weight:500}
+.row{display:flex;gap:8px;margin-bottom:8px}
+input,select{flex:1;height:36px;border:1px solid rgba(232,160,32,.3);border-radius:7px;padding:0 10px;font-size:13px;background:#FFFDF7;color:#3D2C0E;outline:none}
+input:focus,select:focus{border-color:#E8A020}
+.btns{display:flex;gap:7px}
+button{flex:1;height:36px;border:1px solid rgba(232,160,32,.3);border-radius:7px;font-size:13px;background:transparent;color:#3D2C0E;cursor:pointer}
+button:hover{background:#FFF4DC}
+.pri{background:#E8A020!important;color:#fff!important;border:none!important;font-weight:500}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(60px);background:#3D2C0E;color:#fff;padding:7px 16px;border-radius:100px;font-size:12px;transition:transform .3s;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style></head><body>
+<div class="sun"></div>
+<h1>Good Morning</h1>
+<p class="nm" id="nm">Friend</p>
+<div style="width:32px;height:1px;background:rgba(232,160,32,.2);margin:.5rem 0"></div>
+<p class="mg" id="mg">May your coffee be strong and your day wonderful.</p>
+<div class="card">
+  <div class="lbl">Compose your greeting</div>
+  <div class="row">
+    <input type="text" id="ni" placeholder="Name..."/>
+    <select id="ts">
+      <option value="w">Warm</option>
+      <option value="m">Motivational</option>
+      <option value="f">Funny</option>
+      <option value="p">Professional</option>
+      <option value="r">Romantic</option>
+    </select>
+  </div>
+  <div class="btns">
+    <button onclick="gn()">Generate</button>
+    <button onclick="cp()">Copy</button>
+    <button class="pri" onclick="eml()">Email</button>
+  </div>
+</div>
+<div class="toast" id="t"></div>
+<script>
+const M={w:["Wishing you warm light today!","Rise and shine!","Hope your morning is wonderful!","May your day be as bright as you are!"],
+m:["Every morning is a new chance. Make it count!","You have the power to make today great!","Champions start with intention. Today is your day.","Step boldly into this day!"],
+f:["Coffee first, everything else second!","Shining optional before 9am.","8 hours closer to bedtime. Stay strong!","Another chance to pretend you have it together!"],
+p:["Wishing you a productive and focused day.","May your goals be well within reach.","Wishing you clarity and excellent outcomes.","Have a sharp and successful day."],
+r:["Thinking of you is the best start to my day.","The sun rises and my first thought is of you.","You are my favorite reason to wake up.","Distance means nothing when someone means everything."]};
+function gn(){const n=document.getElementById("ni").value.trim()||"Friend",t=document.getElementById("ts").value,p=M[t],m=p[Math.floor(Math.random()*p.length)];document.getElementById("nm").textContent=n;document.getElementById("mg").textContent=m;}
+function cp(){navigator.clipboard.writeText("Good Morning, "+document.getElementById("nm").textContent+"!\n\n"+document.getElementById("mg").textContent).then(()=>toast("Copied!"));}
+function eml(){window.open("mailto:?subject="+encodeURIComponent("Good Morning, "+document.getElementById("nm").textContent+"!")+"&body="+encodeURIComponent("Good Morning, "+document.getElementById("nm").textContent+"!\n\n"+document.getElementById("mg").textContent),"_blank");}
+function toast(m){const t=document.getElementById("t");t.textContent=m;t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2000);}
+gn();
+</script></body></html>
